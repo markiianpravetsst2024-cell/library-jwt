@@ -9,24 +9,16 @@ REST API для бібліотеки з JWT-аутентифікацією.
 - Django REST Framework
 - djangorestframework-simplejwt
 
-## Запуск
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
+## Запуск через Docker
 
-## Auth Endpoints
-- POST /api/register/      — реєстрація
-- POST /api/token/         — логін (отримати access+refresh)
-- POST /api/token/refresh/ — оновити access
+1. **Налаштування середовища:**
+   - Скопіюйте шаблон змінних оточення:
+     ```bash
+     cp .env.example .env
+     ```
+   - (У файлі `.env` переконайтеся, що `DATABASE_URL` налаштований на хост `db`) [cite: 49, 50].
 
-## CRUD Endpoints
-- GET/POST       /api/authors/
-- GET/PUT/DELETE /api/authors/{id}/
-- GET/POST       /api/books/
-- GET/PUT/DELETE /api/books/{id}/
+2. **Збірка та запуск контейнерів:**
+   ```bash
+   docker-compose up --build
 
-GET для всіх — публічний. Решта — потребує JWT у заголовку:
-Authorization: Bearer <access_token>
